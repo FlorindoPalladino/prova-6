@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 10 10 26;
+    --foreground: 255 255 255;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-cosmic-900 text-white antialiased;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0a0a1a 50%, #000000 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cosmic-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dream-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dream-600;
+  }
+}
+
+@layer components {
+  .dream-button {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300
+           bg-gradient-to-r from-dream-600 to-dream-500
+           hover:from-dream-500 hover:to-dream-400
+           shadow-lg hover:shadow-dream-500/25 hover:shadow-xl
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .dream-input {
+    @apply w-full px-4 py-3 rounded-xl bg-cosmic-800/50 border border-dream-900/50
+           focus:border-dream-500 focus:ring-2 focus:ring-dream-500/20
+           placeholder:text-gray-500 transition-all duration-200
+           backdrop-blur-sm;
+  }
+
+  .dream-card {
+    @apply bg-cosmic-800/30 backdrop-blur-md border border-white/5
+           rounded-2xl p-6 shadow-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r
+           from-dream-400 via-purple-400 to-pink-400;
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
+
+/* Fullscreen experience styles */
+.experience-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.experience-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hide controls after inactivity */
+.controls-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-out;
+}
+
+.controls-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s ease-in;
+}
